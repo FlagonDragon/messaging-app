@@ -14,6 +14,8 @@ router.post('/sign-up', controller.signUpPost);
 
 router.post("/log-in", controller.logInPost);
 
+router.post("/status", controller.statusPost);
+
 router.get('/protected', passport.authenticate('jwt', { session: false }), controller.protectedGet);
 
 router.post("/chat", controller.chatPost);

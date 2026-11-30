@@ -81,6 +81,16 @@ async function logInPost(req, res) {
 
 };
 
+async function statusPost(req, res) {
+
+  const { username, status } = req.body;
+
+  await db.updateStatus(username, status);
+  
+  res.status(200).json({ message: "Status updated succesfully!" });
+
+};
+
 async function protectedGet(req, res) {
 
   return res.status(200).json({ 
@@ -153,6 +163,7 @@ export default {
   homeGet,
   userGet,
   usersGet,
+  statusPost,
   signUpPost,
   logInPost,
   protectedGet,
