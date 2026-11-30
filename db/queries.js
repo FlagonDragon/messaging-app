@@ -55,12 +55,12 @@ async function getChat(chatId) {
   
 }
 
-async function createChat(userId1, userId2) {
+async function createChat(username1, username2) {
 
   const chat = await prisma.chat.create({
     data: {
       users: {
-        connect: [{ id: Number(userId1) }, { id: Number(userId2) }], 
+        connect: [{ username: username1 }, { username: username2 }], 
       }, 
     },
     include: {
