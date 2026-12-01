@@ -34,4 +34,5 @@ model Message {
   username String 
   chat Chat  @relation(fields: [chatId], references: [id]) 
   chatId Int
+  timestamp DateTime @default("2026-12-01T04:48:53.956Z")
 }
