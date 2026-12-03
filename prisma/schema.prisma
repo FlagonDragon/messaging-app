@@ -36,5 +36,5 @@ model Message {
   chatId Int
   timestamp DateTime @default(now())
   image Boolean @default(false)
-  source Int?
+  source  String?
 }
