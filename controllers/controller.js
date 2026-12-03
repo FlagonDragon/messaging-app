@@ -131,15 +131,25 @@ async function userChatsGet(req, res) {
 
 async function messagePost(req, res) {
 
-  const { content, username, chatId } = req.body;
+  const { content, username, chatId, image, source } = req.body;
 
   console.log('body: ');
 
   console.log(req.body);
-  
-  await db.createMessage(content, username, chatId);
 
-  res.status(200).json({ message: "Message created succesfully!" });
+  if (image && source ) {
+    
+    await db.createImageMsg(username, chatId, source);
+
+    res.status(200).json({ message: "ImageMsg created succesfully!" });
+
+  } else {
+  
+    await db.createMessage(content, username, chatId);
+
+    res.status(200).json({ message: "Message created succesfully!" });
+
+  }
 
 };
 

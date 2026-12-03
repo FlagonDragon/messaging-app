@@ -115,6 +115,21 @@ async function createMessage(content, username, chatId) {
   
 }
 
+async function createImageMsg(username, chatId, source) {
+
+  const imageMsg = await prisma.message.create({
+    data: {
+      username: username,
+      chatId: Number(chatId),
+      image: true,
+      source: source
+    },
+  });
+
+  console.log("Created imageMsg:", imageMsg);
+  
+}
+
 async function getChatMessages(chatId) {
 
   const messages = await prisma.message.findMany({
@@ -136,5 +151,6 @@ export default {
   createChat,
   getUserChats,
   createMessage,
+  createImageMsg,
   getChatMessages
 }
