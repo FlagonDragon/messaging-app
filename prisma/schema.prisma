@@ -25,6 +25,7 @@ model User {
 model Chat { 
   id    Int   @id @default(autoincrement()) 
   group Boolean @default(false)
+  title String?
   users User[]
   messages Message[]
 }

@@ -84,7 +84,7 @@ async function createChat(username1, username2) {
   
 }
 
-async function createGroupChat(usernames) {
+async function createGroupChat(usernames, title) {
 
   console.log('sent usernames: ');
   console.log(usernames);
@@ -115,6 +115,7 @@ async function createGroupChat(usernames) {
       users: {
         connect: objectsArr, 
       }, 
+      title: title,
     },
     include: {
       users: true,
