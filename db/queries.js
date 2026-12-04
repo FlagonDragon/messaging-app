@@ -107,7 +107,7 @@ async function createGroupChat(usernames, title) {
     objectsArr.push({ username: username })
   });
 
-  console.log("objets array: ");
+  console.log("objects array: ");
   console.log(objectsArr);
 
   const groupChat = await prisma.chat.create({
@@ -116,6 +116,7 @@ async function createGroupChat(usernames, title) {
         connect: objectsArr, 
       }, 
       title: title,
+      group: true,
     },
     include: {
       users: true,
