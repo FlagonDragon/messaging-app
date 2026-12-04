@@ -42,6 +42,17 @@ async function updateStatus(username, status) {
    
 }
 
+async function updateOnline(username, online) {
+
+  const updateUser = await prisma.user.update({
+    where: { username: username },
+    data: { online: online},
+  });
+
+  console.log("Update user:", updateUser);
+   
+}
+
 async function getChat(chatId) {
 
   const chat = await prisma.chat.findUnique({
@@ -147,6 +158,7 @@ export default {
   getUser,
   getUsers,
   updateStatus,
+  updateOnline,
   getChat,
   createChat,
   getUserChats,

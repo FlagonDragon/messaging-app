@@ -91,6 +91,16 @@ async function statusPost(req, res) {
 
 };
 
+async function onlinePost(req, res) {
+
+  const { username, online } = req.body;
+
+  await db.updateOnline(username, online);
+  
+  res.status(200).json({ message: "Online status updated succesfully!" });
+
+};
+
 async function protectedGet(req, res) {
 
   return res.status(200).json({ 
@@ -174,6 +184,7 @@ export default {
   userGet,
   usersGet,
   statusPost,
+  onlinePost,
   signUpPost,
   logInPost,
   protectedGet,
