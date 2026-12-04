@@ -17,6 +17,7 @@ model User {
   username  String @unique
   password String
   status String @default("Hello!")
+  online Boolean @default(false)
   chats Chat[]
   messages Message[]
 }
