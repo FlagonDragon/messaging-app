@@ -1,3 +1,4 @@
+import { json } from "body-parser";
 import { prisma } from "../lib/prisma.js";
 
 async function createUser(username, password) {
@@ -83,16 +84,48 @@ async function createChat(username1, username2) {
   
 }
 
+async function createGroupChat(usernames) {
+
+  console.log('sent usernames: ');
+  console.log(usernames);
+  console.log(typeof usernames);
+  
+  let parsedUsernames = JSON.parse(usernames);
+  // JSON.parse(usernames);
+  // JSON.parse(usernames);
+
+
+  console.log('parsed usernames: ');
+  console.log(parsedUsernames);
+  console.log(typeof parsedUsernames);
+  
+  
+  let objectsArr = [];
+
+  parsedUsernames.forEach(username => {
+    console.log(username);
+    objectsArr.push({ username: username })
+  });
+
+  console.log("objets array: ");
+  console.log(objectsArr);
+
+  const groupChat = await prisma.chat.create({
+    data: {
+      users: {
+        connect: objectsArr, 
+      }, 
+    },
+    include: {
+      users: true,
+    },
+  });
+
+  console.log("Created group chat:", groupChat);
+  
+}
+
 async function getUserChats(userId) {
-
-  // const user = await prisma.user.findUnique({
-  //   where: { id: Number(userId) },
-  //   include: {
-  //     chats: true,
-  //   },
-  // });
-
-  // return user.chats;
 
   const chats = await prisma.chat.findMany({
     where: { 
@@ -161,6 +194,7 @@ export default {
   updateOnline,
   getChat,
   createChat,
+  createGroupChat,
   getUserChats,
   createMessage,
   createImageMsg,

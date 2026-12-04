@@ -111,15 +111,25 @@ async function protectedGet(req, res) {
 
 async function chatPost(req, res) {
 
-  const { username1, username2 } = req.body;
+  const { username1, username2, group, usernames } = req.body;
 
   console.log('body: ');
 
   console.log(req.body);
-  
-  await db.createChat(username1, username2);
 
-  res.status(200).json({ message: "Chat created succesfully!" });
+  if (group) {
+  
+    await db.createGroupChat(usernames);
+
+    res.status(200).json({ message: "Group chat created succesfully!" });
+
+  } else {
+  
+    await db.createChat(username1, username2);
+
+    res.status(200).json({ message: "Chat created succesfully!" });
+
+  }
 
 };
 
