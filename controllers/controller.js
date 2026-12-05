@@ -118,16 +118,32 @@ async function chatPost(req, res) {
   console.log(req.body);
 
   if (group) {
-  
-    await db.createGroupChat(usernames, title);
 
-    res.status(200).json({ message: "Group chat created succesfully!" });
+    try {
+  
+      await db.createGroupChat(usernames, title);
+
+      res.status(200).json({ message: "Group chat created succesfully!" });
+
+    } catch(error) {
+
+      res.status.json({ message: error });
+
+    }
 
   } else {
-  
-    await db.createChat(username1, username2);
 
-    res.status(200).json({ message: "Chat created succesfully!" });
+    try {
+  
+      await db.createChat(username1, username2);
+
+      res.status(200).json({ message: "Chat created succesfully!" });
+
+    } catch(error) {
+
+      res.status.json({ message: error });
+
+    }
 
   }
 
