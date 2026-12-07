@@ -81,6 +81,8 @@ async function createChat(username1, username2) {
   });
 
   console.log("Created chat:", chat);
+
+  return chat;
   
 }
 

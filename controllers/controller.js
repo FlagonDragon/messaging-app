@@ -135,9 +135,9 @@ async function chatPost(req, res) {
 
     try {
   
-      await db.createChat(username1, username2);
+      const newChat = await db.createChat(username1, username2);
 
-      return res.status(200).json({ message: "Chat created succesfully!" });
+      return res.send(newChat)
 
     } catch(error) {
 
