@@ -94,8 +94,8 @@ async function createGroupChat(usernames, title) {
     usernames = JSON.parse(usernames);
   }
   
+  //change array to object format accepted by prisma, replacing each 'example' array element with {username: 'example'}
   let objectsArr = [];
-
   usernames.forEach(username => {
     console.log(username);
     objectsArr.push({ username: username })

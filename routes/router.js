@@ -22,7 +22,7 @@ router.get('/protected', passport.authenticate('jwt', { session: false }), contr
 
 router.post("/chat", controller.chatPost);
 
-router.get("/user-chats/:userId", controller.userChatsGet);
+router.get("/user-chats/:userId", passport.authenticate('jwt', { session: false }), controller.userChatsGet);
 
 router.post("/message", controller.messagePost);
 
