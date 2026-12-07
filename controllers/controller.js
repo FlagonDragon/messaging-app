@@ -121,13 +121,13 @@ async function chatPost(req, res) {
 
     try {
   
-      await db.createGroupChat(usernames, title);
+      const newGroup = await db.createGroupChat(usernames, title);
 
-      res.status(200).json({ message: "Group chat created succesfully!" });
+      return res.status(200).json({ message: "Group chat created succesfully!", newGroup: newGroup });
 
     } catch(error) {
 
-      res.status.json({ message: error });
+      return res.status.json({ message: error });
 
     }
 
@@ -137,11 +137,11 @@ async function chatPost(req, res) {
   
       await db.createChat(username1, username2);
 
-      res.status(200).json({ message: "Chat created succesfully!" });
+      return res.status(200).json({ message: "Chat created succesfully!" });
 
     } catch(error) {
 
-      res.status.json({ message: error });
+      return res.status.json({ message: error });
 
     }
 

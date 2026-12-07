@@ -86,29 +86,20 @@ async function createChat(username1, username2) {
 
 async function createGroupChat(usernames, title) {
 
-  console.log('sent usernames: ');
-  console.log(usernames);
-  console.log(typeof usernames);
-  
-  let parsedUsernames = JSON.parse(usernames);
-  // JSON.parse(usernames);
-  // JSON.parse(usernames);
+  // console.log('sent usernames: ');
+  // console.log(usernames);
+  // console.log(typeof usernames);
 
-
-  console.log('parsed usernames: ');
-  console.log(parsedUsernames);
-  console.log(typeof parsedUsernames);
-  
+  if ((typeof usernames) == 'string') {
+    usernames = JSON.parse(usernames);
+  }
   
   let objectsArr = [];
 
-  parsedUsernames.forEach(username => {
+  usernames.forEach(username => {
     console.log(username);
     objectsArr.push({ username: username })
   });
-
-  console.log("objects array: ");
-  console.log(objectsArr);
 
   const groupChat = await prisma.chat.create({
     data: {
@@ -122,8 +113,10 @@ async function createGroupChat(usernames, title) {
       users: true,
     },
   });
-
+  
   console.log("Created group chat:", groupChat);
+
+  return groupChat;
   
 }
 
